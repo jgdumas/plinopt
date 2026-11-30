@@ -33,7 +33,7 @@ int main(int argc, char** argv) {
         std::string args(argv[i]);
         if (args == "-h") {
             std::clog << "Usage: " << argv[0]
-                      << "[-s/-n] [-O #] [stdin|file.slp]\n"
+                      << " [-i] [-s/-n] [-O #] [stdin|file.slp]\n"
                       << "  -i: overwrites file.slp with output\n"
                       << "  -s/-n: replace/not-replace singly used variables\n"
                       << "  -O #: number of trim loops (default until stable)"

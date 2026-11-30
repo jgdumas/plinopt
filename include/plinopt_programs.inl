@@ -927,45 +927,84 @@ size_t countMinus(const VProgram_t& P) {
 
 
 // ============================================================
-// Negates some temporary vairables if it reduces the leading minuses
+// Negates some temporary variables if it reduces the leading minuses
+// or if variable is just negation of another variable
 size_t swapMinus(VProgram_t & P, const char outchar) {
     for(auto& line : P) rotateMinus(line);
     size_t pm( countMinus(P) );
     if (pm == 0) return 0;
 
     for(size_t i=0; i<P.size(); ++i) {
-        if ( (P[i])[2] == "-" && (P[i].front()[0] != outchar) ) {
-            std::map<size_t, std::vector<std::string>> mP;
-                // Negating line
-            mP[i] = negateLine(P[i]);
-
-                // Negating variable until reaffect
-            const auto& variable(mP[i][0]);
-            for( ; ++i < P.size() ; ) {
-                std::vector<std::string> line; line.reserve(P[i].size());
-                const bool linmod(negatingVariable(line, P[i], variable));
-                if (linmod) {
-                    rotateMinus(line);
-                    mP[i] = line;
-                }
-                if (P[i].front() == variable) break;
-            }
-
-            size_t cm(pm);
-            for (const auto& [k, line] : mP) {
-                if ( (P[k][2] == "-") && (mP[k][2] != "-") ) --cm;
-                if ( (mP[k][2] == "-") && (P[k][2] != "-") ) ++cm;
-            }
-            if (cm < pm) {
+        auto& currentline(P[i]);
+        if ( currentline[2] == "-" && (currentline.front()[0] != outchar) ) {
+            if (currentline.size() == 5) {
+                    // currentline is 'v := - t ;'
 #ifdef VERBATIM_PARSING
-                std::clog << "# Reduced leading minus from " << pm
-                          << " to " << cm << std::endl;
+                std::clog << "# [sMi] Removing variable negation of "
+                          << currentline << std::endl;
 #endif
-                for (const auto& [k, line] : mP) P[k] = std::move(line);
-                pm = cm;
+                    // Negating variable and changing its name
+                const auto& variable(currentline[0]), &newname(currentline[3]);
+                for(size_t j(i+1); j < P.size() ; ++j) {
+                    std::vector<std::string> line; line.reserve(P[j].size());
+                    const bool linmod(negatingVariable(line, P[j], variable));
+                    if (linmod) {
+                        rotateMinus(line);
+                        for(size_t k(2); k<line.size(); ++k) {
+                            if (line[k] == variable) line[k] = newname;
+                        }
+#ifdef VERBATIM_PARSING
+                        std::clog << "# [sMi] Rvno: " << P[j]
+                                  << " ---> " << line << std::endl;
+#endif
+                        if (P[j][2] == "-") --pm;
+                        if (line[2] == "-") ++pm;
+                        P[j] = line;
+                    }
+                    if (P[j].front() == variable) break;
+                }
+                    // Now make currentline an idempotent
+                currentline[0] = newname;
+                currentline.erase(currentline.begin()+2); // remove '-'
+                --pm;
+           } else {
+                std::map<size_t, std::vector<std::string>> mP;
+                    // Negating line
+                mP[i] = negateLine(currentline);
+
+                    // Negating variable until reaffect
+                const auto& variable(mP[i][0]);
+                for(size_t j(i+1); j < P.size() ; ++j) {
+                    std::vector<std::string> line; line.reserve(P[j].size());
+                    const bool linmod(negatingVariable(line, P[j], variable));
+                    if (linmod) {
+                        rotateMinus(line);
+                        mP[j] = line;
+                    }
+                    if (P[j].front() == variable) break;
+                }
+
+                size_t cm(pm);
+                for (const auto& [k, line] : mP) {
+                    if ( (P[k][2] == "-") && (mP[k][2] != "-") ) --cm;
+                    if ( (mP[k][2] == "-") && (P[k][2] != "-") ) ++cm;
+                }
+                if (cm < pm) {
+#ifdef VERBATIM_PARSING
+                    std::clog << "# [sMi] Reduced leading minus from " << pm
+                              << " to " << cm << std::endl;
+#endif
+                    for (const auto& [k, line] : mP) P[k] = std::move(line);
+                    pm = cm;
+                }
             }
         }
     }
+
+        // ==================================
+        // [*] Removes all idempotents "x := x ;"
+    P.erase(std::remove_if(P.begin(), P.end(), idempots), P.end());
+
     return pm;
 }
 // ============================================================
@@ -1249,6 +1288,7 @@ size_t variablesTrimer(VProgram_t& P, const bool simplSingle,
     if (! simplSingle) return 0;
 
         // ==================================
+        // ==================================
         // [4] Rewriting singly used variables
         //     --> "x:= ...;" folllowed by "y:=... x ...;";
     size_t tmpnum(0);
@@ -1447,7 +1487,7 @@ size_t variablesTrimer(VProgram_t& P, const bool simplSingle,
     }
 
         // ==================================
-        // [*] Negate temporary variables so that output do not start with a '-'
+        // [*] Output should not start with a '-', now forced (with 'true')
     endingMinus(P, inchar, outchar, true);
 
         // ==================================
