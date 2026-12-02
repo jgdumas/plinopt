@@ -21,7 +21,7 @@ while [[ $# -gt 0 ]]; do
     shift # past value
     ;;
     -v|--vector)
-    VEC="$(printf ' %q' $2)" # use printf %q, to pass the string as is to DEPND
+    VEC="$(printf ' %q' $2)" # use printf %q, to pass the string as is to DEPND
     shift # past argument
     shift # past value
     ;;
@@ -62,15 +62,15 @@ SLPCHK="${DIR}/SLPchecker${MOD}"
 DEPND="${DIR}/dependency${MOD}"
 
 #############################################################
-## Temporary file names
+## Temporary file names
 NAM="chartreuse"
 
 #############################################################
-## Show here-strings
+## Show here-strings
 
 function Show() {
     local NAM=$1
-    >&2 echo -e "# ----- BEG: ${NAM} -----\n${!NAM}\n# ----- END: ${NAM} -----"
+    >&2 echo -e "# ----- BEG: ${NAM} -----\n${!NAM}\n# ----- END: ${NAM} -----"
 }
 function ShowQuietUniq() {
     local NAM=$1
@@ -143,6 +143,7 @@ SDI=$(tac <<< "${HEA}" | sed 's/:=/ /;s/;.*//' | awk '{print "s/"$2"/"$1"/g"}'|t
 
 #############################################################
 ## Compute the dependencies
+
 DPNDL=$(${SLPCHK} <<< "${REST}" | ${DEPND} -c ${COE} -v "${VEC}" -l ${LVL})
 
 function SortLine() {
