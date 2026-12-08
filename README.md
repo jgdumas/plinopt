@@ -9,7 +9,7 @@
 
 
 **Requirements**:
-- C++, pkg-config
+- C++, pkg-config, bash >= 5.3
 - [LinBox](https://linalg.org/), dev: headers & library (LinBox version ≥ 1.7.0; givaro version ≥ 4.2.0)
 - On macOS: Apple clang, `brew install pkg-config libomp` (OpenMP); LinBox, fflas-ffpack and givaro are not in Homebrew, so install them from source (or from conda-forge) and point `PKG_CONFIG_PATH` at their `pkgconfig` directory
 
