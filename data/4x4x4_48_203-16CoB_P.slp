@@ -1,17 +1,26 @@
-o4:=i8-i14;
-w10:=i13-i7;
-o11:=i6+i12;
-o12:=i10-i14;
-o2:=i9-w10;
-o14:=w10-i4;
-o13:=i3+i15-i11;
-o9:=i15+i11-i6-i2;
+# https://github.com/ZortexHQ/fast-matrix-multiplication-certificates/tree/main/docs/formulas/4x4x4_48_16ALT
+# Paired 16CoB_P SLP
+# rows=16 cols=16 adds=19 scales=0
+c1:=i11+i6;
+c2:=i0+i14;
+c3:=i10-i12;
+c4:=c1-c2;
+c5:=i10-i6;
+c6:=c3-i14;
+c7:=c5-i13;
 o0:=i14;
-o1:=i11;
-o3:=i0;
+o1:=c4;
+o2:=i9-i8+c7;
+o3:=c1;
+o4:=i8-i2+c6;
 o5:=i15;
 o6:=i13;
-o7:=i1;
-o8:=i6;
-o10:=i7;
+o7:=i1-i13-i15;
+o8:=c3;
+o9:=i15-i2+c4;
+o10:=c5;
+o11:=i6;
+o12:=c6-i7;
+o13:=i3+i15-c4;
+o14:=-i4-c7;
 o15:=i5;
