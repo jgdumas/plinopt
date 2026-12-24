@@ -72,14 +72,17 @@ int main(int argc, char** argv) {
     for (int i = 1; argc>i; ++i) {
 	std::string args(argv[i]);
 	if (args == "-h") {
-	    std::clog << "Usage: " << argv[0] << "[-q #] [-M file.sms] [stdin|file.prg] \n"
+	    std::clog << "Usage: " << argv[0] << "[-Q|-R|-q #] [-M file.sms] [stdin|file.prg] \n"
 		      << "        produces the matrix associated to the given program\n"
 		      << "  -M f: or compares the program with the given matrix in file f\n"
-		      << "  -q #: modular generation/check (default is Rationals)\n";
+		      << "  -q #: modular generation/check (default is Rationals)\n"
+		      << "  -Q|-R: generation/check over the Rationals\n";
 	    exit(-1);
 	}
 	else if (args == "-M") { matname = std::string(argv[++i]); }
 	else if (args == "-q") { q = Givaro::Integer(argv[++i]); }
+	else if (args == "-Q") { q = Givaro::Integer(0u); }
+	else if (args == "-R") { q = Givaro::Integer(0u); }
 	else { prgname = args; }
     }
 

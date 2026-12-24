@@ -64,5 +64,6 @@ prune: $(shell echo prune_{L,R,P}.log)
 alt: ${MATS} ${ALGO} ${ALTS} ${COBS} ${ALGA} ${ALGC}
 	$(foreach mat, L R, ${ALTCHK} ${FILE}-${ALT}{CoB,ALT}_${mat}.slp -M ${FILE}_${mat}.sms;)
 	${ALTCHK} ${FILE}-${ALT}{ALT,CoB}_P.slp -M ${FILE}_P.sms
+	${MMMCHK} ${FILE}_L.sms ${FILE}_R.sms ${FILE}_P.sms
 	${OPSCNT} ${ALGC}
 	${OPSCNT} ${ALGA}
