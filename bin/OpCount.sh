@@ -24,22 +24,22 @@ sca=`echo -n "${operations}" | sed -E 's/[^*/]//g'| wc -m`
 trk=`echo -n "${operations}" | sed -E 's/[^\.]//g'| wc -m`
 
 if [[ $((trk)) -gt 0 ]]; then
-    echo -e "${BLU}${trk}\trank${NC}"
+    >&2 echo -e "${BLU}${trk}\trank${NC}"
 fi
-echo -e "${add}\tadditions/subtractions"
-echo -e "${sca}\tscalings (mul/div)"
+>&2 echo -e "${add}\tadditions/subtractions"
+>&2 echo -e "${sca}\tscalings (mul/div)"
 if [[ $((btf)) -gt 0 ]]; then
-    echo -e "${btf}\tbutterflies"
+    >&2 echo -e "${btf}\tbutterflies"
 fi
 
 # Total
 ((add+=sca))
 ((add+=btf*2))
 if [[ $((trk)) -gt 0 ]]; then
-	echo -en "${GRE}${trk}M+${add}A="
+	>&2 echo -en "${GRE}${trk}M+${add}A="
 	((trk+=add))
-	echo -n ${trk}
+	>&2 echo -n ${trk}
 else
-	echo -en "${GRE}${add}"
+	>&2 echo -en "${GRE}${add}"
 fi
-echo -e "\tTotal${NC}"
+>&2 echo -e "\tTotal${NC}"
