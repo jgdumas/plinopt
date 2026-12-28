@@ -1,4 +1,3 @@
-# Small rational product HM matrix (10 add, 7 mul)
 4 7 R
 1 1 9/20
 1 3 -9/8
@@ -22,4 +21,3 @@
 4 5 -9/20
 4 7 -9/20
 0 0 0
-
