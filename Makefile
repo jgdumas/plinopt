@@ -84,17 +84,19 @@ PMCHKR=./bin/PMchecker
 SLPCKR=./bin/SLPchecker
 TRNSPR=./bin/transpozer
 
-mmcheck: ${MMCHKR}
+mmcheck: ${MMCHKR} ./bin/MDT.sh
 	$< data/2x2x2_7_Strassen_{L,R,P}.sms
 	$< data/2x2x2_7_DPS-accurate_{L,R,P}.sms -m 513083
 	$< data/2x2x2_7_DPS-accurate_{L,R,P}.sms -r 1013 2 3
 	$< data/2x2x2_7_DPS-accurate-X_{L,R,P}.sms -P "X^2-3"
+	./bin/MDT.sh
 
-pmcheck: ${PMCHKR}
+pmcheck: ${PMCHKR} ./bin/MDT.sh
 	$< data/4o4o8_Toom5_{L,R,P}.sms
 	$< data/4o4o8_Montgomery-13_{L,R,P}.sms
 	$< data/4o4o4_F243-11-44_{L,R,P}.sms -q 3 -P "1-X+X^5"
 	$< data/4o4o4_F243-Montgomery-13-42_{L,R,P}.sms -q 3 -P "X^5+X^4-X^3-X^2-1"
+	./bin/MDT.sh data/{2o2o4,3o3o6,4o4o8}*_L.sms
 
 modcheck: AALG=2x2x2_7_Strassen
 modcheck: ./bin/sparsifier

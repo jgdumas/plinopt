@@ -46,7 +46,7 @@ if [ -e ${fic} ]; then
 
     BEF=(`(${CMPCT} ${fic} | ${SLPCK} 2>&1 | egrep '(additions|multiplications)' | sed 's/\x1b\[[0-9;]*[a-zA-Z]//g'| awk '{print $2}') 2> /dev/null`)
 # echo ${BEF[*]}
-    AFT=(`${OPTCT} ${fic} | sed 's/\x1b\[[0-9;]*[a-zA-Z]//g'| awk '{print $1}'`)
+    AFT=(`${OPTCT} ${fic} 2>&1 | sed 's/\x1b\[[0-9;]*[a-zA-Z]//g'| awk '{print $1}'`)
 # echo ${AFT[*]}
 
     let current=1+${current}
